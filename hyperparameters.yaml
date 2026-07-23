@@ -1,0 +1,52 @@
+# MTRNet — full hyper-parameter configuration
+# Mirrors the exact settings that produced all reported results.
+
+backbone: resnet50                 # ImageNet-pretrained (torchvision IMAGENET1K_V1)
+input_size: 224
+batch_size: 32
+optimizer: Adam
+learning_rate: 1.0e-4
+epochs: 50
+checkpoint_selection: best_validation_accuracy
+
+# Multi-task loss = CE(diagnosis) + 0.5*CE(shape) + 0.5*CE(color) + 0.5*CE(location)
+loss:
+  type: cross_entropy_sum_of_4_heads
+  weights:
+    classification: 1.0
+    shape: 0.5
+    color: 0.5
+    location: 0.5
+
+# Output heads (sizes match the Expert Knowledge Matrix, Table 1)
+heads:
+  diagnosis: 4   # 0_Blast, 1_BrownSpot, 2_Blight, 3_Tungro
+  shape: 3       # Spindle, Round_Oval, Irregular_Whole
+  color: 3       # Grey_Brown, Yellow_Orange, White_Pale
+  location: 3    # Random, Tip_Edge, Whole_Leaf
+
+augmentation_train:
+  - Resize(224,224)
+  - RandomHorizontalFlip
+  - RandomRotation(15)
+  - ColorJitter(brightness=0.1, contrast=0.1)
+  - ToTensor
+  - Normalize(mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])
+augmentation_eval:
+  - Resize(224,224)
+  - ToTensor
+  - Normalize(mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])
+
+data_split: stratified_8_1_1_pooled_and_resplit_per_seed
+
+# Cascade Inference System (Section "Cascade Inference System for OOD Robustness")
+cascade_inference_system:
+  stage1_bio_grey_filter:
+    hue_range: [12, 65]      # OpenCV Hue in [0,179]
+    saturation_min: 60       # S > 60
+    value_min: 40            # V > 40
+    vegetation_ratio_threshold_tau: 0.35   # reject if plant-pixel ratio < 0.35
+  stage2_visual_consistency_check:
+    reject_if_consistency_score_below: 3
+
+seeds: [0, 1, 2, 3, 4]
