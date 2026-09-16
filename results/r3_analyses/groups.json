@@ -1,0 +1,40 @@
+{
+  "4": {
+    "groups": 340,
+    "mixed_class_groups": 0,
+    "groups_per_class": {
+      "0": 80,
+      "1": 101,
+      "2": 75,
+      "3": 84
+    },
+    "size_median": 16.0,
+    "size_max": 62
+  },
+  "8": {
+    "groups": 321,
+    "mixed_class_groups": 0,
+    "groups_per_class": {
+      "0": 79,
+      "1": 101,
+      "2": 75,
+      "3": 66
+    },
+    "size_median": 16.0,
+    "size_max": 67
+  },
+  "12": {
+    "groups": 301,
+    "mixed_class_groups": 5,
+    "groups_per_class": {
+      "0": 79,
+      "1": 96,
+      "2": 73,
+      "3": 58
+    },
+    "size_median": 18.0,
+    "size_max": 67
+  },
+  "filename_index_groups": 901,
+  "images_with_nn_hamming<=4": 5932
+}

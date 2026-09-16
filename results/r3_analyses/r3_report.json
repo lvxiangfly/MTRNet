@@ -1,0 +1,65 @@
+{
+  "A_near_duplicates": {
+    "val": {
+      "n": 592,
+      "hamming<=0": 587,
+      "hamming<=4": 592,
+      "hamming<=8": 592,
+      "hamming<=10": 592,
+      "hamming<=12": 592,
+      "median_min_distance": 0.0
+    },
+    "test": {
+      "n": 595,
+      "hamming<=0": 585,
+      "hamming<=4": 595,
+      "hamming<=8": 595,
+      "hamming<=10": 595,
+      "hamming<=12": 595,
+      "median_min_distance": 0.0
+    },
+    "clusters_hamming<=8": 321,
+    "cluster_size_max": 67
+  },
+  "B_ablation_reference_checkpoint": {
+    "stage1_only": {
+      "ORR": 0.763,
+      "rejected": 763,
+      "FRR_test": 0.06386554621848739,
+      "false_rejected_test": 38
+    },
+    "stage2_vcc_only": {
+      "ORR": 0.204,
+      "rejected": 204,
+      "FRR_test": 0.0,
+      "false_rejected_test": 0
+    },
+    "full_cis": {
+      "ORR": 0.813,
+      "rejected": 813,
+      "FRR_test": 0.06386554621848739,
+      "false_rejected_test": 38
+    },
+    "ood_passing_stage1": 237,
+    "vcc_rejects_among_stage1_passed": 50,
+    "overlap_both_reject": 154,
+    "test_accuracy": 0.9983193277310924
+  },
+  "C_tuning_vs_heldout": {
+    "val_stage1_retention_at_original_point": 0.9408783783783784,
+    "repeats": 100,
+    "tune_fraction": 0.5,
+    "full_cis_ORR_tuning_half_mean": 0.8121999999999998,
+    "full_cis_ORR_heldout_half_mean": 0.8104,
+    "heldout_sd": 0.013911698441791808,
+    "heldout_p2.5": 0.7859,
+    "heldout_p97.5": 0.83905,
+    "optimism_gap_mean": 0.0017999999999999917,
+    "fixed_original_thresholds_heldout_mean": 0.81438,
+    "selected_thresholds_counts": {
+      "S=60,tau=0.35": 43,
+      "S=50,tau=0.4": 29,
+      "S=40,tau=0.45": 28
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "test": {
+    "n": 595,
+    "match_same_class": 595,
+    "pixel_corr_median": 0.9989651954622197,
+    "pixel_corr>=0.95": 569,
+    "pixel_corr>=0.90": 585,
+    "random_pair_corr_median": 0.0008105943681884263
+  },
+  "val": {
+    "n": 592,
+    "match_same_class": 592,
+    "pixel_corr_median": 0.9989549130335744,
+    "pixel_corr>=0.95": 572,
+    "pixel_corr>=0.90": 582,
+    "random_pair_corr_median": 0.007238917894304734
+  }
+}

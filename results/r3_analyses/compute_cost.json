@@ -1,0 +1,21 @@
+{
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "torch": "2.13.0+cpu",
+  "params_total_M": 23.534669,
+  "params_heads_M": 0.026637,
+  "GFLOPs": 8.17432576,
+  "GMACs": 4.08716288,
+  "net_ms_bs1_threads1": [
+    171.980695995735,
+    37.138530242276865
+  ],
+  "net_ms_bs1_threads16": [
+    77.33192400017288,
+    5.718378012610638
+  ],
+  "stage1_ms_per_image": [
+    0.3394875006051734,
+    0.009741246595693451
+  ],
+  "checkpoint_MB": 90.08656215667725
+}
